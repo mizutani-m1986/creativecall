@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_レイヤー_2" data-name="レイヤー 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 492.63 86.27">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+        stroke: #fff;
+        stroke-miterlimit: 10;
+        stroke-width: 2px;
+      }
+    </style>
+  </defs>
+  <g id="_レイヤー_1-2" data-name="レイヤー 1">
+    <g>
+      <g>
+        <polyline class="cls-1" points="84.85 43.13 43.13 84.85 1.41 43.13 43.13 1.41"/>
+        <polyline class="cls-1" points="41.95 43.13 83.67 1.41 125.39 43.13 83.67 84.85"/>
+      </g>
+      <g>
+        <polyline class="cls-1" points="192.54 64.16 152.66 64.16 152.66 24.28 192.54 24.28"/>
+        <polyline class="cls-1" points="436.13 64.16 396.25 64.16 396.25 24.28 436.13 24.28"/>
+        <line class="cls-1" x1="203.31" y1="41.79" x2="203.31" y2="65.49"/>
+        <line class="cls-1" x1="203.31" y1="52.7" x2="219.86" y2="41.63"/>
+        <rect class="cls-1" x="252.81" y="41.5" width="13.73" height="22.8"/>
+        <line class="cls-1" x1="266.78" y1="53.92" x2="275.36" y2="63.85"/>
+        <rect class="cls-1" x="446.34" y="41.5" width="13.73" height="22.8"/>
+        <line class="cls-1" x1="460.32" y1="53.92" x2="468.89" y2="63.85"/>
+        <line class="cls-1" x1="276.4" y1="41.16" x2="296.61" y2="41.16"/>
+        <line class="cls-1" x1="287.08" y1="22.69" x2="287.08" y2="65.4"/>
+        <rect class="cls-1" x="304.02" y="23.94" width="4.62" height="6.64"/>
+        <line class="cls-1" x1="306.23" y1="36.07" x2="306.23" y2="65.5"/>
+        <rect class="cls-1" x="341.49" y="42.36" width="15.59" height="9.53"/>
+        <polyline class="cls-1" points="341.49 51.89 341.49 64.3 358.08 64.3"/>
+        <rect class="cls-1" x="227.56" y="42.36" width="15.59" height="9.53"/>
+        <polyline class="cls-1" points="227.56 51.89 227.56 64.3 244.15 64.3"/>
+        <line class="cls-1" x1="315.37" y1="41.14" x2="324.03" y2="65.09"/>
+        <line class="cls-1" x1="332.97" y1="41.14" x2="324.31" y2="65.09"/>
+        <line class="cls-1" x1="478.65" y1="22.64" x2="478.65" y2="65.46"/>
+        <line class="cls-1" x1="491.63" y1="22.64" x2="491.63" y2="65.46"/>
+      </g>
+    </g>
+  </g>
+</svg>

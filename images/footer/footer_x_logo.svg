@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_レイヤー_2" data-name="レイヤー 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 23.52 24.03">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fff;
+      }
+    </style>
+  </defs>
+  <g id="main">
+    <path class="cls-1" d="M14,10.18L22.75,0h-2.07l-7.6,8.84L7,0H0l9.18,13.36L0,24.03h2.07l8.03-9.33,6.41,9.33h7l-9.52-13.86h0ZM11.15,13.48l-.93-1.33L2.82,1.56h3.19l5.97,8.54.93,1.33,7.76,11.11h-3.19l-6.34-9.06h0Z"/>
+  </g>
+</svg>

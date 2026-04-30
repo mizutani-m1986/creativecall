@@ -1,0 +1,2369 @@
+/* ==============================================
+   VARIABLES(カラーデータについてはここからセレクト)
+============================================== */
+:root {
+  --red: #c0392b;
+  --red-dark: #7b241c;
+  --red-light: #e74c3c;
+  --black: #111111;
+  --dark: #1a1a1a;
+  --gray: #333333;
+  --mid: #222222;
+  --bggray: #595b5b;
+  --white: #f0f0f0;
+  --carrer_poem_color: #595b5b;
+  --font: 'Noto Sans JP', sans-serif;
+  --main-w: 375px;
+  /* メインコンテンツの幅(スマホ画面を基準にした)コンテンツ幅を375pxで固定 */
+  --panel-w: 200px;
+}
+
+/* ==============================================
+   共通フォント
+============================================== */
+/* 基本的なフォント */
+.noto-sans-jp-regular {
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* FV下(Creative Callへようこそ〜)/CAREERS(考え、試し、表現〜)/RECRUIT(実習後の正社員〜)/MESSAGE(こんにちは、代表の〜)のテキストのみに使うフォント */
+.dotgothic16-regular {
+  font-family: "DotGothic16", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 15px;
+  letter-spacing: 0.15em;
+  line-height: 2.4;
+}
+
+/* 各セクション(SERVICE/WORKS/INTERNSHIP/SCHEDULE/VOICE/Q&A/RECRUIT)のアニメーションに使うフォント */
+.press-start-2p-regular {
+  font-family: "Press Start 2P", system-ui;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* ==============================================
+   共通セクション
+============================================== */
+
+/* セクションのアニメーションコード(feature/careers/niko-message/message/about/contact)*/
+
+.sectiontitle_img,
+.carrer_img {
+  width: 100%;
+  opacity: 0;
+  display: block;
+  transform: translateY(20px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.sectiontitle_img.is-visible,
+.carrer_img.is-visible {
+  opacity: 1;
+  display: block;
+  transform: translateY(0);
+}
+
+.section-inner {
+  width: 100%;
+  padding: 50px 0;
+}
+
+.section_poem {
+  font-size: clamp(20px, 5vw, 24px);
+  text-align: center;
+  line-height: 1.8;
+  /* padding-bottom: 80px; */
+}
+
+
+.section_comment {
+  text-align: center;
+}
+
+/* dotgothic16を使う要素の共通フォント設定 */
+.intro__block,
+.section_comment,
+.works_comment {
+  font-family: "DotGothic16", sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.15em;
+  line-height: 2.4;
+}
+
+/* ==============================================
+   BASE
+============================================== */
+
+html {
+  scroll-behavior: smooth;
+  overflow-y: scroll;
+  /* 追加 */
+}
+
+body {
+  font-family: var(--font);
+  background: var(--black);
+  color: var(--white);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ==============================================
+   MAIN（常に375px・中央）
+   375px以下は100%幅に縮む
+============================================== */
+.main {
+  width: 100%;
+  max-width: var(--main-w);
+  margin: 0 auto;
+  position: relative;
+  border-left: 1px solid var(--red-light);
+  border-right: 1px solid var(--red-light);
+}
+
+/* ==============================================
+   左ロゴパネル・右ナビ
+   常にposition:fixed で存在するが
+   1000px以下はopacity:0・操作不可
+   1001px以上はopacity:1
+============================================== */
+
+/* 左ロゴパネル */
+.left-panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: calc((100vw - 375px) / 2);
+  height: 100vh;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 40px 20px;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+/* ロゴ表示（Canvas背景の上に乗せる） */
+.left-panel .logoPc {
+  width: 180px;
+  position: relative;
+  z-index: 1;
+}
+
+/* 右ナビ（背景はCanvas担当） */
+
+.pc-nav {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: calc((100vw - 375px) / 2);
+  height: 100vh;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 40px 16px;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+/* 1001px以上でパネル表示 */
+@media (min-width: 1001px) {
+
+  .left-panel,
+  .pc-nav {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .left-panel {
+    left: 0;
+    right: calc(50% + 187.5px);
+    /* 画面中央から187.5px（mainの半分）右がmainの左端 */
+    width: auto;
+  }
+
+  .pc-nav {
+    right: 0;
+    left: calc(50% + 187.5px);
+    /* 画面中央から187.5px右がmainの右端 */
+    width: auto;
+  }
+}
+
+/* ==============================================
+   PC NAV ボタン
+============================================== */
+
+.pc-nav__btn {
+  display: inline-block;
+  text-align: center;
+  padding: 4px 0;
+  min-height: 40px;
+  width: 150px;
+  align-self: center;
+  position: relative;
+}
+
+.pc-nav__btn img {
+  display: block;
+}
+
+.pc-nav__btn .btn-default {
+  display: inline-block;
+  opacity: 1;
+  transition: opacity 0.25s ease, filter 0.25s ease;
+}
+
+.pc-nav__btn .btn-hover {
+  display: inline-block;
+  width: 100%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.25s ease, filter 0.25s ease;
+}
+
+.pc-nav__btn:hover .btn-default {
+  opacity: 0;
+}
+
+.pc-nav__btn:hover .btn-hover {
+  opacity: 1;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.8)) drop-shadow(0 0 12px rgba(255, 255, 255, 0.4));
+}
+
+/* Xとインスタのアイコン */
+
+.pc-nav__sns {
+  display: flex;
+  gap: 20px;
+  margin-top: 60px;
+}
+
+.pc-nav__sns a img {
+  width: 24px;
+  height: 24px;
+  display: block;
+  transition: filter .2s;
+}
+
+.pc-nav__sns a:hover img {
+  filter: invert(16%) sepia(44%) saturate(1200%) hue-rotate(330deg) brightness(80%) contrast(95%);
+}
+
+/* ==============================================
+   HEADER
+============================================== */
+.header {
+  position: fixed;
+  width: calc(100% - 20px);
+  max-width: calc(var(--main-w) - 40px);
+  top: 20px;
+  transform: translateX(20px);
+  z-index: 200;
+  background: #fff;
+  border-bottom: 2px solid #ddd;
+  background: #fff;
+  border: 2px solid #111;
+  box-shadow: 4px 4px 0 #111;
+  font-size: clamp(14px, 4vw, 17px);
+  line-height: 2;
+  color: #111;
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  height: 56px;
+}
+
+.header__logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #111;
+}
+
+.header__logo img{
+  width: 180px;
+  height: auto;
+}
+
+.header__menu {
+  background: #111;
+  color: #fff;
+  border: none;
+  padding: 7px 14px;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  cursor: pointer;
+  font-family: var(--font);
+}
+
+/* 1001px以上でMENUボタン非表示 */
+@media (min-width: 1001px) {
+  .header__menu {
+    display: none;
+  }
+}
+
+
+/* ==============================================
+   .inner（セクション内コンテンツ幅）
+============================================== */
+.inner {
+  width: 100%;
+  padding: 0 20px;
+}
+
+/* ==============================================
+   HERO
+============================================== */
+
+.hero {
+  height: 85vh;
+  background-color: #f0f0f0;
+  position: relative;
+}
+
+.hero::after {
+  content: "";
+  display: block;
+  height: 25vh;
+  background-color: #f0f0f0;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  transform: translateY(calc(100% - 1px));
+}
+
+.hero img {
+  display: none;
+}
+
+.icons {
+  opacity: 0;
+  animation: fade-in 0.3s 0.8s forwards;
+}
+
+.hero .h_txt {
+  display: block;
+  width: 80%;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0px;
+  opacity: 0;
+  animation: fade-in 0.3s 1s forwards;
+}
+
+.hero .w1 {
+  display: block;
+  width: 75%;
+  position: absolute;
+  right: 0;
+  bottom: 60%;
+  transform: translateX(30%);
+  animation-delay: 0.3s;
+}
+
+.hero .w2 {
+  display: block;
+  width: 75%;
+  position: absolute;
+  left: 0;
+  bottom: 45%;
+  transform: translateX(-40%);
+  animation-delay: 0.5s;
+}
+
+.hero .w3 {
+  display: block;
+  width: 75%;
+  position: absolute;
+  left: 0;
+  bottom: 32%;
+  transform: translateX(5%);
+  animation-delay: 0.7s;
+}
+
+.hero .w4 {
+  display: block;
+  width: 45%;
+  position: absolute;
+  left: 0;
+  bottom: 45%;
+  transform: translateX(60%);
+  animation-delay: 0.2s;
+}
+
+.hero .w5 {
+  display: block;
+  width: 45%;
+  position: absolute;
+  left: 0;
+  bottom: 40%;
+  transform: translateX(70%);
+  animation-delay: 0.5s;
+}
+
+.hero .w6 {
+  display: block;
+  width: 45%;
+  position: absolute;
+  left: 0;
+  bottom: 37%;
+  transform: translateX(80%);
+  animation-delay: 0.3s;
+}
+
+
+.hero .w7 {
+  display: block;
+  width: 75%;
+  position: absolute;
+  left: 0;
+  bottom: 10%;
+  transform: translateX(-50%);
+  animation-delay: 0.5s;
+}
+
+.hero .w8 {
+  display: block;
+  width: 70%;
+  position: absolute;
+  left: 0;
+  bottom: 23%;
+  transform: translateX(20%);
+  animation-delay: 0.2s;
+}
+
+.hero .w9 {
+  display: block;
+  width: 65%;
+  position: absolute;
+  right: 0;
+  bottom: 10%;
+  transform: translateX(0%);
+  animation-delay: 0.5s;
+}
+
+.hero .like {
+  display: block;
+  width: 40px;
+  position: absolute;
+  left: 10%;
+  bottom: 55%;
+  z-index: 10;
+}
+
+.hero .smile {
+  display: block;
+  width: 60px;
+  position: absolute;
+  left: 15%;
+  bottom: 40%;
+  z-index: 10;
+}
+
+.hero .c_blue {
+  display: block;
+  width: 65px;
+  position: absolute;
+  left: 20%;
+  bottom: 75%;
+  z-index: 10;
+  animation-delay: 0;
+}
+
+.hero .c_white {
+  display: block;
+  width: 60px;
+  position: absolute;
+  right: 5%;
+  bottom: 55%;
+  z-index: 10;
+  animation-delay: 0.2s;
+}
+
+.hero .h_cursor {
+  display: block;
+  width: 35px;
+  position: absolute;
+  right: 3%;
+  bottom: 40%;
+  z-index: 10;
+  animation-delay: 0.3s;
+}
+
+.hero .h_hand {
+  display: block;
+  width: 60px;
+  position: absolute;
+  right: 60%;
+  bottom: 15%;
+  z-index: 10;
+  animation-delay: 0.5s;
+}
+
+.hero .h_light {
+  display: block;
+  width: 40px;
+  position: absolute;
+  right: 35%;
+  bottom: 70%;
+  z-index: 10;
+  animation-delay: .3s;
+}
+
+@media (max-width: 500px) {
+  .hero .w4 {
+  bottom: 50%;
+}
+
+  .hero .w5 {
+  bottom: 47%;
+}
+
+.hero .w6 {
+  bottom: 43%;
+}
+
+.hero .w8 {
+  bottom: 26%;
+}
+}
+
+.op {
+  opacity: 0;
+}
+
+.bounce {
+  animation: bounce 1s ease-in-out alternate infinite;
+}
+
+.bounce-x {
+  animation: bounce-x 1s ease-in-out alternate infinite;
+}
+
+.sl-l {
+  animation: slide-in-l 0.3s ease-in forwards;
+}
+
+.sl-r {
+  animation: slide-in-r 0.3s ease-in forwards;
+}
+
+
+.tx1 {
+  opacity: 0;
+  animation: fade-in .1s 1s ease-in forwards;
+}
+
+.tx2 {
+  opacity: 0;
+  animation: fade-in .1s 1.2s ease-in forwards;
+}
+
+.tx3 {
+  opacity: 0;
+  animation: fade-in .1s 1.4s ease-in forwards;
+}
+
+.tx4 {
+  opacity: 0;
+  animation: fade-in .1s 1.6s ease-in forwards;
+}
+
+.tx5 {
+  opacity: 0;
+  animation: fade-in .1s 1.8s ease-in forwards;
+}
+
+.tx6 {
+  opacity: 0;
+  animation: fade-in .1s 2s ease-in forwards;
+}
+
+.tx7 {
+  opacity: 0;
+  animation: fade-in .1s 2.2s ease-in forwards;
+}
+
+.tx8 {
+  opacity: 0;
+  animation: fade-in .1s 2.4s ease-in forwards;
+}
+
+.tx9 {
+  opacity: 0;
+  animation: fade-in .1s 2.6s ease-in forwards;
+}
+
+.cls-1 {
+  animation: fade-color .2s 1s forwards;
+}
+
+@keyframes bounce {
+  from {
+    transform: translateY(-10%);
+  }
+
+  to {
+    transform: translateY(10%);
+  }
+}
+
+@keyframes bounce-x {
+  from {
+    transform: translateX(-10%);
+  }
+
+  to {
+    transform: translateX(10%);
+  }
+}
+
+@keyframes slide-in-l {
+  0% {
+    opacity: 0;
+  }
+
+  1% {
+    opacity: 1;
+    left: -100%;
+  }
+
+  70% {
+    left: 5%;
+  }
+
+  100% {
+    left: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-r {
+  0% {
+    opacity: 0;
+  }
+
+  1% {
+    opacity: 1;
+    right: -100%;
+  }
+
+  70% {
+    right: 5%;
+  }
+
+  100% {
+    right: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-color {
+  from {
+    fill: #fff;
+  }
+
+  to {
+    fill: #c2352e;
+  }
+}
+
+/* ==============================================
+   INTRO
+============================================== */
+.intro {
+  font-size: 14px;
+  background: var(--dark);
+  padding: 100px 0;
+  text-align: center;
+  letter-spacing: 0.15em;
+}
+
+.intro__block {
+  color: var(--white);
+  -webkit-text-stroke: 0.5px;
+  margin-bottom: 28px;
+}
+
+.intro__block:last-child {
+  margin-bottom: 0;
+}
+
+.intro__block strong {
+  color: #fff;
+}
+
+/* ==============================================
+   MAIN CONTENTS
+============================================== */
+
+/* #region FEATURE(特徴) 水谷 */
+
+/* featureの要素(画像) */
+.feature {
+  background: #f0f0f0;
+  color: #000;
+}
+
+.feature__head {
+  background: #111;
+  display: none;
+  /* 後でコンテンツを入れる際、display: noneを削除すれば再表示される */
+  padding: 0 16px;
+}
+
+.feature__head-inner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+/* SERVICEの要素 */
+
+.service_inner {
+  padding: 30px 0;
+}
+
+/* ===== 各セクションの 共通タイピングアニメーション（.typing-unit） ===== */
+
+.typing-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0 16px;
+}
+
+/* 大タイトル（黒文字） */
+.typing-main {
+  font-family: 'DotGothic16', sans-serif;
+  font-size: clamp(26px, 7vw, 40px);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  margin-bottom: 10px;
+  display: inline-flex;
+  align-items: baseline;
+  color: #111;
+}
+
+.typing-main .char {
+  display: inline-block;
+  opacity: 0;
+}
+
+.typing-main .char.visible {
+  opacity: 1;
+}
+
+/* カーソル共通設定 */
+.cursor-bar {
+  display: inline-block;
+  margin-left: 2px;
+  opacity: 0;
+}
+
+/* メイン（VOICE等）のカーソル：黒 */
+.typing-main .cursor-bar {
+  background: #111;
+  width: 3px;
+  height: 0.85em;
+  vertical-align: baseline;
+}
+
+/* サブタイトル内のカーソル：白に変更 */
+.typing-sub-inner .cursor-bar {
+  background: #fff;
+  width: 2px;
+  height: 1.1em;
+  vertical-align: middle;
+}
+
+.cursor-bar.on {
+  opacity: 1;
+}
+
+/* 点滅アニメーション */
+.cursor-bar.blink {
+  animation: typing-blink 0.9s step-end infinite;
+}
+
+@keyframes typing-blink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+/* サブタイトル外枠 */
+.typing-sub-outer {
+  display: inline-block;
+  position: relative;
+  margin-left: -1px;
+}
+
+/* サブタイトル背景：黒に変更 */
+.typing-sub-bg {
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+  width: 0;
+  white-space: nowrap;
+  background: #111;
+  border: 1px solid #111;
+}
+
+/* サブタイトル中身：文字を白に変更 */
+.typing-sub-inner {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #fff;
+  /* 白文字 */
+  white-space: nowrap;
+}
+
+.typing-sub-inner .char {
+  display: inline-block;
+  opacity: 0;
+}
+
+.typing-sub-inner .char.visible {
+  opacity: 1;
+}
+
+/* RECRUITの反転文字TYPING 白黒 */
+
+/* 大タイトルを白文字に */
+.typing-unit.is-white .typing-main {
+  color: #fff;
+}
+
+/* 大タイトルのカーソルを白に（背景が暗い場合を想定） */
+/* ※もし背景が明るくて黒のままが良い場合は、この部分は削除してください */
+.typing-unit.is-white .typing-main .cursor-bar {
+  background: #fff;
+}
+
+/* サブタイトルの背景を白に、枠線を白に（黒背景に映えるよう調整） */
+.typing-unit.is-white .typing-sub-bg {
+  background: #fff;
+  border: 1px solid #fff;
+}
+
+/* サブタイトルの文字を黒に、カーソルを黒に */
+.typing-unit.is-white .typing-sub-inner {
+  color: #111;
+}
+
+.typing-unit.is-white .typing-sub-inner .cursor-bar {
+  background: #111;
+}
+
+
+/* ふきだし */
+.service__catch-img {
+  width: 90%;
+  height: auto;
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin-bottom: 15px;
+
+}
+
+/* ITサポート・WEBサイト制作から〜 */
+.service__catch {
+  position: relative;
+  text-align: center;
+  padding: 20px 0;
+  margin-bottom: 10px;
+}
+
+.service__text {
+  position: relative;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #000;
+  white-space: nowrap;
+  z-index: 1;
+}
+
+/* インベーダーのイラスト */
+.service__boxes {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 0 16px;
+}
+
+.service__box {
+  flex: 1;
+  text-align: center;
+  max-width: 40%;
+}
+
+.service__box-img {
+  width: 50%;
+  height: auto;
+  display: block;
+}
+
+/* インベーダーのスライド */
+.slide-left {
+  opacity: 0;
+  transform: translateX(-60px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.slide-right {
+  opacity: 0;
+  transform: translateX(60px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  transition-delay: 0.2s;
+}
+
+.slide-left.is-visible,
+.slide-right.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* くわしくみるのボタン2つ(TOPから差し替え) */
+.service__btns {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 0 16px;
+  margin-top: 12px;
+}
+
+.service__btn {
+  flex: 1;
+  max-width: 40%;
+  display: block;
+  transition: transform .1s;
+}
+
+.service__btn img {
+  width: 100%;
+  height: auto;
+}
+
+.service__btn:hover {
+  transform: translate(2px, 2px);
+}
+
+/* WORKS */
+
+.works_title{
+  display: flex;
+  justify-content: space-between;
+  text-align: center;
+  padding-right: 25px;
+}
+
+.works_hukidashi{
+  width: 80px;
+}
+
+.works_comment {
+  text-align: center;
+  -webkit-text-stroke: 0.5px;
+}
+
+/* #region フェードイン */
+
+/* ===== WORKS スライドインレイアウト ===== */
+.work01,
+.work02,
+.work03 {
+  margin-top: 60px;
+  /* overflow: hidden を外す → IntersectionObserver が正しく検知できるようにする */
+}
+
+/* 画像 + SVGラベルの横並び行 */
+/* overflow:hidden はここに置く → はみ出しをクリップしつつ親は検知可能 */
+.work-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* 左→右レイアウト: 画像左・ラベル右 */
+.work-row--ltr {
+  flex-direction: row;
+}
+
+/* 右→左レイアウト: ラベル左・画像右 */
+.work-row--rtl {
+  flex-direction: row;
+}
+
+.works-img-set {
+  position: relative;
+  display: inline-block;
+}
+
+.work-img {
+  display: block;
+  width: 100%; /* 必要に応じて調整 */
+}
+
+/* 作品画像：SVGラベル（work-info）の高さに合わせて縦幅を追従 */
+.work-img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+  flex-shrink: 0;
+}
+
+/* SVGラベル + リンクのまとまり */
+.work-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 15%;
+  gap: 20px;
+  padding: 12px 0px;
+}
+
+.work-label {
+  width: auto;
+  height: 200px;
+  display: block;
+}
+
+.work-label-number{
+  width: 50%;
+}
+
+.work-label-siteName{
+  height: 170px;
+}
+
+.work-link {
+  font-size: 11px;
+  color: #333;
+  text-decoration: none;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  letter-spacing: 0.05em;
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  display: block;
+  width: 150px;
+}
+
+.works-img-set:hover {
+  filter: brightness(1.7);
+}
+
+/* ===== スライドインアニメーション ===== */
+/*
+  【修正方針】
+  初期状態は opacity:0 のみ（位置は正常）にして
+  IntersectionObserver に確実に検知させる。
+  is-visible 付与後に animation で左/右からスライドイン。
+*/
+
+/* 左から右へスライドイン（beaut, megane）*/
+.work-slide-left {
+  opacity: 0;
+}
+
+/* 右から左へスライドイン（aihome） */
+.work-slide-right {
+  opacity: 0;
+}
+
+/* 発火後: アニメーション開始 */
+.work-slide-left.is-visible {
+  animation: slideInFromLeft 0.8s ease forwards;
+}
+
+.work-slide-right.is-visible {
+  animation: slideInFromRight 0.8s ease forwards;
+}
+
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-80%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(80%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* #endregion */
+
+.others {
+  padding: 50px 0;
+}
+
+.others_title_jp {
+  font-size: 24px;
+  text-align: center;
+  padding-top: 10px;
+}
+
+.others_slide {
+  margin: 30px 0;
+}
+
+/* ----------------------*
+ * コンテナー
+ * ----------------------*/
+.others_container {
+  /* 省略 */
+
+  /* 各パーツ配置をグリッドでレイアウト */
+  display: grid;
+  grid-template-areas: "item item item" "left markers right";
+  overflow: hidden;
+  /* 省略 */
+}
+
+/* ----------------------*
+ * カルーセル
+ * ----------------------*/
+.others_carousel {
+  display: grid;
+  /* アイテムを横並びにする */
+  grid-auto-flow: column;
+
+  grid-auto-columns: 100%;
+  /* ← これが最重要 */
+  width: 100%;
+
+  grid-area: item;
+  /* 次のスライドとの間隔 */
+  /* gap: 120px; */
+  gap: 0;
+  overflow-x: auto;
+  /* X方向にスナップ */
+  scroll-snap-type: x mandatory;
+  /* 1度に1枚ずつ移動 */
+  scroll-snap-stop: always;
+  /* スムーズにスクロールさせる */
+  scroll-behavior: smooth;
+  /* インジケーターの表示 */
+  /* scroll-marker-group: after; */
+  /* スクロールバー非表示 */
+  scrollbar-width: none;
+
+}
+
+.others_item {
+  list-style: none;
+  scroll-snap-align: start;
+}
+
+.others_item img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.others_btn {
+  display: flex;
+  justify-content: center;
+  margin: 0 auto;
+  margin-top: 20px;
+  gap: 50px;
+}
+
+.others_btn img {
+  width: 15%;
+  cursor: pointer;
+}
+
+.indicator {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  background: #ccc;
+  border-radius: 50%;
+}
+
+.dot.active {
+  background: #333;
+}
+
+/* #endregion FEATURE */
+
+
+/* #region CARRERS（キャリアについて） */
+
+.careers {
+  background: #f0f0f0;
+  color: #000;
+}
+
+.carrer_img {
+  display: block;
+  width: 100%;
+  position: relative;
+}
+
+/* 白い線が入るのを修正 */
+.carrer_img img{
+  width: 100%;
+}
+
+.carrer_img::after {
+  content: "";
+  display: block;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 1;
+  height: 50px;
+  transform: translateY(-100%);
+  background-color: var(--carrer_poem_color);
+  opacity: 1 !important;
+}
+
+.carrer_poem {
+  /* padding-top: 80px; */
+  padding: 30px 0;
+  background-color: var(--carrer_poem_color);
+  color: var(--white);
+  -webkit-text-stroke: 0.5px;
+  letter-spacing: 0.1em;
+  line-height: 2;
+}
+
+.poem_btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: var(--carrer_poem_color);
+  position: relative;
+  z-index: 1;
+}
+
+.popup_btn_img {
+  width: 100%;
+}
+
+.intern_ricruit_btn {
+  margin: 70px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+}
+
+.intern_ricruit_btn a {
+  width: 50%;
+}
+
+
+/* 2026-02-27 右から左への無限スクロールアニメーション追加 */
+.career_slideanim {
+  overflow: hidden;
+  width: 100%;
+}
+
+.career_slideanim__track {
+  display: flex;
+  width: max-content;
+  animation: ribbon-scroll 50s linear infinite;
+}
+
+.slideimg {
+  height: 80px;
+  flex-shrink: 0;
+  display: block;
+}
+
+@keyframes ribbon-scroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* /2026-02-27 */
+
+/* 2026-02-27 internとrecruitリンクボタン */
+
+/* インターンへ移動 */
+#jump-internship {
+  scroll-margin-top: 80px;
+  /* ヘッダーの高さ分などを指定 */
+}
+
+/* リクルートページへ移動 */
+#jump-recruit {
+  scroll-margin-top: 100px;
+  /* ヘッダーの高さ分などを指定 */
+}
+
+/* なめらかな動き */
+html {
+  scroll-behavior: smooth;
+}
+
+.internship {
+  padding-top: 70px;
+  padding-bottom: 40px;
+}
+
+.internship_poem {
+  padding: 40px 0;
+  color: var(--black);
+  -webkit-text-stroke: 0.5px;
+  letter-spacing: 0.1em;
+  line-height: 2;
+}
+
+.internship_title {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  border-bottom: 3px dashed #000;
+  padding: 0 0 10px 15px;
+}
+
+.internship_inner {
+  padding: 30px 0;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.internship_inner_img {
+  width: 30%;
+}
+
+.internship_inner_text {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.6;
+}
+
+.schedule_popup {
+  padding: 80px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+}
+
+.voice_popup {
+  padding: 80px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+}
+
+/* #endregion CARRERS */
+
+
+
+/* -----------------------------
+#region SHEDULE（スケジュールについて）　
+-------------------------------*/
+
+:root {
+  --blue-bg: #6daae0;
+  --line-dist: 40px;
+  --dot-size: 8px;
+  --time-box-width: 90px;
+  --desc-width: 250px;
+}
+
+h2 {
+  font-size: medium;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* アコーディオンの外枠 */
+.accordion-container {
+  max-width: 295px;
+  margin: 0 auto;
+  border: 2px solid #333;
+  background-color: #fff;
+  margin-top: 20px;
+}
+
+/* チェックボックスを隠す */
+.toggle-input {
+  display: none;
+}
+
+/* ヘッダーの設定 */
+.BOXheader {
+  background-color: var(--blue-bg);
+  color: white;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* アイコンを直線で描画するためのベース */
+.s-icon {
+  position: relative;
+  width: 16px;
+  /* アイコンのサイズ */
+  height: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 共通の直線（横棒） */
+.s-icon::before,
+.s-icon::after {
+  content: "";
+  position: absolute;
+  background-color: white;
+  /* 線の色 */
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* 横棒 */
+.s-icon::before {
+  width: 100%;
+  height: 6px;
+}
+
+/* 縦棒 */
+.s-icon::after {
+  width: 6px;
+  height: 100%;
+}
+
+/* --- チェックが入った（開いた）時の動き --- */
+
+/* 縦棒を回転させて横棒に重ねる（または消す）ことで「－」を表現 */
+.toggle-input:checked+.BOXheader .s-icon::after {
+  transform: rotate(90deg);
+  opacity: 0;
+  /* 縦棒を消してマイナスに見せる */
+}
+
+.toggle-input:checked+.BOXheader .s-icon::before {
+  /* 必要に応じて横棒に動きをつけてもOK */
+  transform: rotate(180deg);
+}
+
+/* ★ アコーディオンの開閉アニメーション ★ */
+.content {
+  display: grid;
+  grid-template-rows: 0;
+  /* 初期状態は高さ0 */
+  transition: grid-template-rows 0.4s ease-out;
+  overflow: hidden;
+}
+
+/* チェックが入ったら中身を表示 */
+.toggle-input:checked~.content {
+  grid-template-rows: 1fr;
+}
+
+.s-inner {
+  min-height: 0;
+  padding-bottom: 30px;
+}
+
+/**-----------------------------
+タイムラインのレイアウト 
+--------------------------------*/
+
+.timeline {
+  position: relative;
+  padding-top: 30px;
+  padding-bottom: 10px;
+}
+
+.center-line {
+  position: absolute;
+  left: 50%;
+  top: 42px;
+  bottom: 0;
+  border-left: 1px dashed #333;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+/* --- 最後のアイテムの高さ調整 --- */
+.s-item:last-of-type {
+  margin-bottom: 0;
+}
+
+.s-item {
+  position: relative;
+  width: 100%;
+  margin-bottom: 30px;
+  box-sizing: border-box;
+}
+
+.s-item.left {
+  left: 16px;
+  margin-left: 0;
+  padding-right: var(--line-dist);
+  display: flex;
+  flex-direction: column;
+}
+
+.s-item.right {
+  margin-left: 50%;
+  padding-left: var(--line-dist);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* タイムボックスと破線引き出し線 */
+.time-box {
+  background-color: #222;
+  color: #fff;
+  padding: 5px;
+  width: var(--time-box-width);
+  text-align: left;
+  font-size: 11px;
+  font-weight: normal;
+  position: relative;
+  z-index: 5;
+}
+
+.time-box::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: var(--line-dist);
+  border-top: 1.5px dashed #333;
+}
+
+.s-item.left .time-box::after {
+  right: calc(var(--line-dist) * -1);
+}
+
+.s-item.right .time-box::after {
+  left: calc(var(--line-dist) * -1);
+}
+
+.time-box::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: var(--dot-size);
+  height: var(--dot-size);
+  background-color: #333;
+  border-radius: 50%;
+  z-index: 6;
+}
+
+.s-item.left .time-box::before {
+  right: calc(var(--line-dist) * -1);
+  transform: translate(50%, -50%);
+}
+
+.s-item.right .time-box::before {
+  left: calc(var(--line-dist) * -1);
+  transform: translate(-50%, -50%);
+}
+
+/* 説明文 */
+.description {
+  font-size: 11px;
+  line-height: 1.4;
+  color: #333;
+  margin-top: 8px;
+  text-align: left;
+}
+
+
+/* 左側の説明文*/
+.s-item.left .description {
+
+  width: var(--desc-width);
+  text-align: left;
+  margin-top: 8px;
+
+  /* ボックスの左端に合わせつつ、右側に突き抜けさせる */
+  align-self: flex-end;
+  margin-right: 0;
+
+
+}
+
+/* --- 右側説明文--- */
+.s-item.right .description {
+  position: relative;
+  margin-left: 0;
+  left: calc(20px - var(--line-dist));
+  width: 240px;
+  text-align: left;
+}
+
+/* --- ラインの最下端に●をつける --- */
+.center-line::after {
+  content: "";
+  position: absolute;
+  left: -0.75px;
+  /* ボーダーの太さ(1.5px)の半分ずらして中心を合わせる */
+  bottom: 0;
+  /* 破線の最下端に配置 */
+  width: 8px;
+  /* ドットの大きさ */
+  height: 8px;
+  background-color: #333;
+  border-radius: 50%;
+  transform: translate(-50%, 50%);
+  /* 線の末端にドットの中心がくるように調整 */
+}
+
+/* #endregion SHEDULE（スケジュールについて）　*/
+
+/* #region VOICE（実習生の声） */
+
+/* #endregion VOICE（実習生の声） */
+
+/* #region QA（よくある質問） */
+
+.qanda_title{
+  display: flex;
+  justify-content: space-between;
+  text-align: center;
+  padding-right: 30px;
+}
+
+.qanda_hukidashi{
+  width: 150px;
+}
+
+.qa-container {
+  width: 335px;
+  margin: 30px auto 75px;
+}
+
+.qa-item {
+  margin-bottom: 10px;
+  border: 2px solid #000;
+  overflow: hidden;
+}
+
+/* レイアウト共通 */
+.row-layout {
+  display: flex;
+  align-items: stretch;
+}
+
+/* Q/A アイコンボックス */
+.icon-box {
+  width: 35px;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DotGothic16', sans-serif;
+  font-size: 30px;
+  font-weight: 900;
+  flex-shrink: 0;
+  border-right: 2px solid #000;
+}
+
+/* テキストエリア */
+.text-box {
+  flex: 1;
+  padding: 5px 5px 5px 15px;
+  font-size: 14px;
+  font-weight: nomal;
+  line-height: 1.5;
+  display: flex;
+  align-items: center;
+}
+
+/* 質問行（黒） */
+.question-row {
+  background-color: var(--bggray);
+  color: #fff;
+  cursor: pointer;
+}
+
+.question-row .icon-box {
+  background-color: #000;
+}
+
+/* ＋/－ ボタンエリア */
+.toggle-btn {
+  width: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.plus-icon {
+  position: relative;
+  width: 30px;
+  height: 30px;
+}
+
+/* ＋の線の共通設定 */
+.plus-icon::before,
+.plus-icon::after {
+  content: "";
+  position: absolute;
+  background-color: #000;
+  top: 50%;
+  left: 50%;
+  transform-origin: center;
+  transition: transform 0.3s ease-in-out, opacity 0.2s ease;
+}
+
+/* 横線：クリックで消える */
+.plus-icon::before {
+  width: 18px;
+  height: 6px;
+  margin-top: -3px;
+  margin-left: -9px;
+  opacity: 1;
+}
+
+/* 縦線：回転して横線（マイナス）になる */
+.plus-icon::after {
+  width: 6px;
+  height: 18px;
+  margin-top: -9px;
+  margin-left: -3px;
+}
+
+/* アクティブ（開いた）状態のアニメーション */
+.active .plus-icon::before {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0);
+}
+
+.active .plus-icon::after {
+  transform: translate(0, 0) rotate(90deg);
+}
+
+/* 回答エリア（赤）：初期状態は隠す */
+.answer-wrapper {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+  background-color: var(--red);
+}
+
+.answer-row {
+  color: #fff;
+  border-top: 2px solid #000;
+}
+
+.answer-row .icon-box {
+  background-color: var(--red);
+}
+
+/* JavaScriptで付与されるクラス */
+.show-answer {
+  max-height: 300px;
+}
+
+/* #endregion QA（よくある質問） */
+
+/* #region RECRUIT（採用情報） */
+
+.recruit {
+  background: var(--carrer_poem_color);
+  color: #000;
+}
+
+.recruit_poem {
+  padding: 30px 0;
+  color: var(--white);
+  -webkit-text-stroke: 0.5px;
+  letter-spacing: 0.1em;
+  line-height: 2;
+}
+
+.recruit_dotgothic16-regular {
+  font-family: "DotGothic16", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 15px;
+  text-align: center;
+  letter-spacing: 0.15em;
+  line-height: 2.4;
+}
+
+.recruit_popup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+}
+
+.contact .section-inner {
+  text-align: center;
+}
+
+.popup_btn {
+  width: 50%;
+}
+
+/* #endregion RECRUIT（採用情報） */
+
+
+/* #region MESSAGE（代表メッセージ） */
+
+.message {
+  background: #f0f0f0;
+  color: #000;
+  font-family: dotgothic16;
+}
+
+.message_section-inner {
+  display: flex;
+  flex-direction: column;
+  /* 要素を縦に並べる */
+  align-items: center;
+  /* 左右中央に配置する */
+  text-align: center;
+  padding: 30px 0;
+}
+
+.message_dotgothic16-regular {
+  font-family: "DotGothic16", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 15px;
+  text-align: center;
+  letter-spacing: 0.15em;
+  line-height: 2.4;
+  margin-bottom: 40px;
+}
+
+.message_section-inner a {
+  display: block;
+  width: 30%;
+  margin-bottom: 20px;
+}
+
+.message_section-inner img {
+  width: 100%;
+  height: auto;
+}
+
+/* #endregion MESSAGE（代表メッセージ） */
+
+/* #region ABOUT(会社概要) */
+
+.about {
+  background: #f0f0f0;
+  color: #000;
+}
+
+.about-section-inner {
+  background: #595b5b;
+  color: #f0f0f0;
+  padding: 0 24px;
+}
+
+
+.cclogo {
+  display: block;
+  padding: 0 24px;
+  margin-bottom: 40px;
+}
+
+#about .item:first-child .label {
+  position: relative;
+  padding-bottom: 10px;
+}
+
+#about .item:first-child .label::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1.5px;
+  background-image: repeating-linear-gradient(to right,
+      rgba(0, 0, 0, .6),
+      rgba(0, 0, 0, .6) 2px,
+      transparent 2px,
+      transparent 6px);
+}
+
+#about .item {
+
+  padding-bottom: 14px;
+  /* 次の項目との間隔 */
+  position: relative;
+}
+
+#about .label {
+  font-size: 16px;
+  /* 文字サイズ */
+  letter-spacing: 0.08em;
+  /* ［ ］系と相性いい */
+  margin-bottom: 2px;
+  /* テキストとの距離 */
+
+}
+
+#about .text {
+  font-size: 16px;
+  line-height: 1.6;
+
+  position: relative;
+  padding-bottom: 10px;
+  /* テキストと線の距離 */
+}
+
+#about .text span {
+  display: block;
+}
+
+#about .text .note {
+  margin-top: 3px;
+}
+
+
+/* テキスト下の切り取り線 */
+#about .text::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+
+  width: 100%;
+  height: 1.5px;
+
+  background-image: repeating-linear-gradient(to right,
+      rgba(0, 0, 0, 0.6),
+      /* 少し薄く */
+      rgba(0, 0, 0, 0.6) 2px,
+      /* 線を短く */
+      transparent 2px,
+      transparent 6px
+      /* 間隔も細かく */
+    );
+}
+
+/* #endregion ABOUT(会社概要) */
+
+
+/* #region CONTACT(お問い合わせ) */
+
+.contact {
+  background: #f0f0f0;
+  color: #000;
+}
+
+.center-text {
+  text-align: center;
+}
+
+.dotgothic16-regular {
+  font-family: "DotGothic16", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 15px;
+  letter-spacing: 0.15em;
+  line-height: 2.4;
+}
+
+.contact .section-inner {
+  text-align: center;
+}
+
+.popup_btn {
+  display: inline-block;
+
+}
+
+/* #endregion CONTACT(お問い合わせ) */
+
+/* ==============================================
+   FOOTER(渡邉)
+============================================== */
+.footer {
+  background: #111;
+  padding: 32px 0;
+  border-top: 3px solid hsl(0, 0%, 16%);
+  font-family: 'DotGothic16', sans-serif;
+}
+
+
+.footer__logo {
+  display: flex;
+  align-items: center;
+  width: 80%;
+  height: auto;
+  padding-top: 20px;
+  padding-bottom: 20px;
+  padding-left: 30px;
+}
+
+.footer__logo img{
+  width: 100%;
+}
+
+.footer__links {
+  display: flex;
+  flex-direction: column;
+  padding-left: 30px;
+}
+
+.footer__links a {
+  font-size: 16px;
+  color: #fff;
+  line-height: 1.5;
+  padding: 6px 0;
+  letter-spacing: 0.3em;
+  transition: color .2s;
+}
+
+.footer__links a:hover {
+  color: #e74c3c;
+}
+
+.footer_sns {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.footer_sns img {
+  display: block;
+  width: 24px;
+  height: auto;
+  transition: filter .2s;
+}
+
+.footer_sns a:hover img {
+  filter: invert(16%) sepia(44%) saturate(1200%) hue-rotate(330deg) brightness(80%) contrast(95%);
+}
+
+.footer__copy {
+  font-size: 10px;
+  color: #fff;
+  letter-spacing: 0.08em;
+  padding-top: 30px;
+  text-align: center;
+}
+
+/* ==============================================
+   SP NAV OVERLAY
+============================================== */
+.nav-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.97);
+  z-index: 300;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.nav-overlay.is-open {
+  display: flex;
+}
+
+.nav-overlay__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: 2px solid #fff;
+  color: #fff;
+  padding: 6px 12px;
+  font-family: var(--font);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.nav-overlay__btn {
+  display: block;
+  letter-spacing: 0.14em;
+  padding: 5px 0;
+  width: min(200px, 80vw);
+  text-align: center;
+  transition: transform .1s, box-shadow .1s;
+}
+
+.nav-overlay__btn:hover {
+  transform: translate(2px, 2px);
+  filter: brightness(1.3);
+}
+
+.nav-overlay__sns {
+  display: flex;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.nav-overlay__sns a {
+  color: #fff;
+  font-size: 16px;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color .2s;
+}
+
+.nav-overlay__sns a:hover {
+  transform: translate(2px, 2px);
+  filter: brightness(1.7);
+}
+
+
+
+.hero {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  max-width: var(--main-w);
+  z-index: -1;
+}
+
+.intro {
+  margin-top: 100vh;
+  position: relative;
+}
+
+.intro__top {
+  width: 100%;
+  max-width: var(--main-w);
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateY(calc(-64.4% + 1px));
+}
+
+.intro__down {
+  width: 100%;
+  max-width: var(--main-w);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+
+.intro__down img {
+  vertical-align: bottom;
+}
+
+section {
+  background-image: linear-gradient(0deg, #dbdbdb 1px, transparent 1px),
+    linear-gradient(90deg, #dbdbdb 1px, transparent 1px);
+  background-size: 16px 16px;
+  /* マス目の大きさ */
+  background-repeat: repeat;
+  position: relative;
+}
+
+section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: #f0f0f0;
+  z-index: -1;
+}
+
+#star-bg {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  #pixel-bg {
+    display: none;
+  }
+
+  #star-bg {
+    display: block;
+  }
+}
+
+@media (max-width: 500px) {
+
+  .main {
+    border: none;
+  }
+
+  #star-bg {
+    display: none;
+  }
+
+  .header {
+    width: calc(100% - 20px);
+    max-width: none;
+    transform: translateX(10px);
+  }
+
+  .main {
+    max-width: none;
+  }
+
+  .hero,
+  .intro__top,
+  .intro__down{
+    max-width: none;
+  }
+}
+
+/* 流れる文字 */
+
+.main {
+  overflow: hidden;
+}
+
+.marquee {
+  display: flex;
+  background-color: #fff;
+  position: absolute;
+  bottom: 10px;
+  left: -10px;
+  z-index: 99;
+  transform: rotate(-4deg);
+}
+
+.marquee p {
+  white-space: nowrap;
+  color: var(--dark);
+  font-size: 18px;
+  animation: marquee 30s linear infinite;
+}
+
+@keyframes marquee {
+  from{
+    transform: translateX(0);
+  }
+  to{
+    transform: translateX(-100%);
+  }
+}
+
+.schedule_inner_btn,
+.voice_inner_btn
+{
+  margin: 30px 0;
+}
+
+.recruit_section_title{
+  padding-top: 40px;
+}
+
+.service .typing-unit,
+.works .typing-unit{
+  margin: 30px 0;
+}
+
+.about .about_map{
+  margin-top: 10px;
+}
+
+.about .box-1 {
+    border: 1px solid var(--white);
+    background-color: var(--white);
+    color: var(--bggray);
+    padding: 0 5px;
+    font-size: 14px;
+}
+
+.contact_poem{
+  -webkit-text-stroke: 0.5px;
+}
+
+#about .about_service_text{
+  font-size: 15px;
+}
